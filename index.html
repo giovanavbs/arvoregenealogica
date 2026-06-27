@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Árvore Genealógica</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="barra-topo">
+  <h1>Árvore<br>Genealógica</h1>
+
+  <nav class="nav-acoes" aria-label="Ações da árvore">
+    <div class="menu-add-wrap">
+      <button type="button" class="bt-add">Adicionar</button>
+      <div class="menu-add" role="menu">
+        <button type="button" onclick="addFilho()">Filho</button>
+        <button type="button" onclick="addPar()">Parceiro</button>
+        <button type="button" onclick="addPessoa()">Pessoa</button>
+      </div>
+    </div>
+
+    <button type="button" onclick="edObs()">Observação</button>
+    <button type="button" onclick="setPivo()">Definir pivô</button>
+    <button type="button" class="danger" onclick="delSel()">Excluir selecionado</button>
+    <button type="button" onclick="limpaArv()">Limpar tudo</button>
+    <button type="button" onclick="recarEx()">Recarregar exemplo</button>
+  </nav>
+</header>
+
+<section class="controles">
+  <p><strong>Selecionado:</strong> <span id="nomeSel">Nenhuma</span></p>
+  <p><strong>Pivô:</strong> <span id="nomePivo">Nenhum</span></p>
+
+  <label>Tipo de relação:
+    <select id="tipoRel">
+      <option value="marriage">💜 Casamento</option>
+      <option value="noMarriage">💔 Sem casamento</option>
+    </select>
+  </label>
+
+  <label>Ramo do parceiro:
+    <select id="modoPar">
+      <option value="single">Relação única</option>
+      <option value="double">Relação dupla</option>
+    </select>
+  </label>
+
+  <label>Rodapé de relação:
+    <select id="rodRel">
+      <option value="show" selected>Mostrar</option>
+      <option value="hide">Ocultar</option>
+    </select>
+  </label>
+</section>
+
+<div id="cxDica" class="dica">
+  <button class="fecha-dica" onclick="escondeDica()" title="Fechar">×</button>
+  <strong>Dicas rápidas</strong><br>
+  Clique em uma pessoa para selecionar. Clique no nome, ocupação ou ano para editar. Arraste os cartões para organizar. Botão direito na imagem adiciona foto; edite o ponto de interrogação acima do coração para colocar o ano do casamento/relação.
+</div>
+<button id="bolModelo" class="bol-modelo" onclick="abreModelo()" title="Carregar árvore base" hidden>🌳</button>
+<button id="bolDica" class="bol-dica" onclick="mostraDica()" title="Mostrar dicas" hidden>?</button>
+
+<main id="areaArv" class="area-arv">
+  <div id="palco" class="palco">
+    <svg id="linhas" class="linhas"></svg>
+    <div id="rotRel" class="rots-rel"></div>
+    <div id="cartoes" class="cartoes"></div>
+  </div>
+</main>
+
+<div id="fundoPop" class="fundo-pop" hidden>
+  <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titPop">
+    <button class="fecha-pop" type="button" onclick="fechaPop()">×</button>
+    <h2 id="titPop">Informações</h2>
+    <div id="corpoPop"></div>
+    <div class="acoes-pop">
+      <button type="button" onclick="fechaPop()">Cancelar</button>
+      <button id="okPop" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="inpFoto" accept="image/*" hidden />
+
+<script src="script.js"></script>
+<script src="exemplo.js"></script>
+</body>
+</html>
